@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Book: 현재 문제 디버깅",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${fileDirname}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "백준: 샘플 입력으로 디버깅",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/baekjoon/main.py",
+      "args": ["${workspaceFolder}/baekjoon/input.txt"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "프로그래머스: 예제 디버깅",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/programmers/check.py",
+      "console": "integratedTerminal"
+    }
+  ]
+}
