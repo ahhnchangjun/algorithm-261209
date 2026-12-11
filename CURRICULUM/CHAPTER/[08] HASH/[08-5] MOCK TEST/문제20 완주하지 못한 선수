@@ -1,0 +1,21 @@
+def solution(participant, completion):
+    participant_dict = {}
+    sumhash = 0
+    for p in participant:
+        sumhash += hash(p)
+        participant_dict[hash(p)] = p
+    
+    for c in completion:
+        sumhash -= hash(c)
+    return participant_dict[sumhash]
+def main():
+    # 책의 예제 입력값으로 바꿔서 실행하세요.
+    participant = ['leo', 'kiki', 'eden']
+    completion = ['eden', 'kiki']
+
+    result = solution(participant, completion)
+    print(result)
+
+
+if __name__ == "__main__":
+    main()

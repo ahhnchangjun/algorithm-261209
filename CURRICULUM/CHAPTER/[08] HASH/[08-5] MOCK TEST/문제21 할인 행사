@@ -1,0 +1,40 @@
+def solution(want, number, discount):
+
+    product_list = {}
+
+    for i in range(len(want)):
+        product_list[want[i]] = number[i]
+
+    num_sum = sum(number)
+
+    N = len(discount)
+    count = 0
+    for i in range(N - num_sum+1):
+        window = discount[i:i+num_sum]
+        
+        for product in want:
+            if window.count(product) != product_list[product]:
+                break
+        else:
+            count += 1
+
+    print(count)
+    return count
+
+    
+
+
+def main():
+    # 책의 예제 입력값으로 바꿔서 실행하세요.
+    # want = ["banana", "apple", "rice", "pork", "pot"]
+    # number = [3, 2, 2, 2, 1]
+    # discount = ["chicken", "apple", "apple", "banana", "rice", "apple", "pork", "banana", "pork", "rice", "pot", "banana", "apple", "banana"]
+    want = ["apple"]
+    number = [10]
+    discount = ["banana", "banana", "banana", "banana", "banana", "banana", "banana", "banana", "banana", "banana"]
+    result = solution(want, number, discount)
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
