@@ -29,6 +29,13 @@ def main():
     result = solution(genres, plays)
     print(result)
 
+    # 동률이면 고유 번호가 작은 곡을 먼저 고르고, 장르마다 최대 두 곡을 고른다.
+    assert solution(
+        ["solo", "rock", "rock", "pop", "rock", "pop"],
+        [40, 10, 10, 12, 10, 9],
+    ) == [0, 1, 2, 3, 5]
+
+
 
 if __name__ == "__main__":
     main()
