@@ -34,7 +34,7 @@ class BST:
                 curr = curr.left
             else:
                 curr = curr.right
-            return curr
+        return curr
 def solution(lst, search_lst):
     bst = BST()
 
