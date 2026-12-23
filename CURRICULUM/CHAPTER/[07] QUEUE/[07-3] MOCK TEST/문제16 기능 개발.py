@@ -1,37 +1,20 @@
-from collections import deque
 def solution(progresses, speeds):
-
-    days = deque()
-    remain_progress = deque()
-    remain_day = deque()
-
-    remain_progress = deque([ int(100-progresses[i]) for i in range(len(progresses))])
-    
-    for i in range(len(progresses)):
-        if remain_progress[i] % speeds[i] == 0:
-            remain_day.append(remain_progress[i] // speeds[i])
-        else:
-            remain_day.append(remain_progress[i] // speeds[i] + 1)
-
-    count = 0
     result = []
-    days = remain_day[0]
+    release_day = 0
+    count = 0
 
-    for i in range(len(remain_progress)):
-        if days >= remain_day[i]:
-            count += 1
-        else:
-            result.append(count)
-            count = 1
-            days = remain_day[i]
+    for progress, speed in zip(progresses, speeds, strict=True):
+        completion_day = (100 - progress + speed - 1) // speed
+        if completion_day > release_day:
+            if count:
+                result.append(count)
+            release_day = completion_day
+            count = 0
+        count += 1
 
-    result.append(count)
-
+    if count:
+        result.append(count)
     return result
-    
-    # for d in days:
-    #     if d >= days:
-
 
 
 def main():
