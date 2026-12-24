@@ -1,18 +1,15 @@
 from collections import deque
+
+
 def solution(N, K):
-    queue = deque()
-    
-    for i in range(1, N+1):
-        queue.append(i)
+    queue = deque(range(1, N + 1))
 
     while len(queue) > 1:
-        for _ in range(K - 1):
-            queue.append(queue.popleft())
-            
+        # 큐를 한 바퀴 돌면 순서가 같으므로 남은 칸만 회전한다.
+        queue.rotate(-((K - 1) % len(queue)))
         queue.popleft()
 
     return queue[0]
-        
 
 
 def main():
