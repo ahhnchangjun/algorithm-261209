@@ -1,11 +1,11 @@
-from itertools import permutations, combinations
 def solution(arr, target):
-    combination_list = []
-    for p in combinations(arr, 2):
-        if sum(p) == target:
+    seen = set()
+    for number in arr:
+        if target - number in seen:
             return True
+        seen.add(number)
 
-    return False    
+    return False
 
 def main():
     # 책의 예제 입력값으로 바꿔서 실행하세요.
